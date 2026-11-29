@@ -29,8 +29,10 @@ jobs:
       - name: Install dependencies
         run: shards install
 
-      - name: Setup Ruby
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
 
       - name: Install Redis Gem
         run: gem install redis
