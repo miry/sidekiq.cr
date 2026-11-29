@@ -7,7 +7,6 @@ require "../src/sidekiq/server"
 
 Timecop.safe_mode = true
 
-# FIXME: spec/web_spec.cr and spec/scheduled_spec.cr are requiring 2 redis connections.
 POOL = Sidekiq::Pool.new(2)
 
 class MockContext < Sidekiq::Context
@@ -61,21 +60,6 @@ end
 
 def assert_equal(expected, actual)
   actual.should eq(expected)
-end
-
-require "http"
-
-class HTTP::Server::Response
-  property! mem : IO::Memory
-  property! cresp : HTTP::Client::Response
-
-  def body : String
-    output.flush
-    output.close
-    mem.rewind
-    @cresp ||= HTTP::Client::Response.from_io(mem)
-    cresp.body.not_nil!
-  end
 end
 
 def load_fixtures(filename)

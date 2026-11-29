@@ -10,9 +10,6 @@ fmt:
 prepare:
 	shards
 
-web:
-	crystal run examples/web.cr
-
 run:
 	crystal run examples/sidekiq.cr
 
@@ -28,10 +25,9 @@ bench:
 
 bin: clean
 	time crystal build -s --release -o sidekiq examples/sidekiq.cr
-	time crystal build -s --release -o sideweb examples/web.cr
 
 clean:
-	rm -f sidekiq sideweb
+	rm -f sidekiq
 
 fixtures:
 	cd spec/fixtures && ruby create_fixtures.rb

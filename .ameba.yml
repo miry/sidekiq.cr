@@ -14,19 +14,16 @@ Style/VerboseBlock:
   ExcludeSetters: false
   MaxLength: 50
   Excluded:
-  - examples/web.cr
   - spec/middleware_spec.cr
   - spec/sidekiq_spec.cr
   - spec/spec_helper.cr
   - spec/api_spec.cr
-  - spec/web_spec.cr
   - spec/job_spec.cr
   - spec/worker_spec.cr
   - spec/retry_spec.cr
   - spec/sidekiq/server/fetch_spec.cr
   - src/sidekiq/server/fetch.cr
   - src/sidekiq/middleware.cr
-  - src/sidekiq/web_helpers.cr
   - src/sidekiq/api.cr
   Enabled: true
   Severity: Convention
@@ -49,22 +46,6 @@ Lint/MissingBlockArgument:
 Lint/NotNil:
   Enabled: false
 
-# Problems found: 18
-# Run `ameba --only Lint/UselessAssign` for details
-Lint/UselessAssign:
-  Description: Disallows useless variable assignments
-  Excluded:
-  - src/sidekiq/web.cr
-  # Variables set in these views are consumed by the partials they render.
-  - src/web/views/dead.ecr
-  - src/web/views/morgue.ecr
-  - src/web/views/queue.ecr
-  - src/web/views/retries.ecr
-  - src/web/views/retry.ecr
-  - src/web/views/scheduled.ecr
-  - src/web/views/scheduled_job_info.ecr
-  Enabled: true
-  Severity: Warning
 # The banner is ASCII art with significant leading whitespace and backslashes.
 Style/HeredocEscape:
   Excluded:
@@ -72,9 +53,6 @@ Style/HeredocEscape:
 Style/HeredocIndent:
   Excluded:
   - src/sidekiq/server/cli.cr
-Naming/AccessorMethodName:
-  Excluded:
-  - src/sidekiq/web_helpers.cr
 Naming/BlockParameterName:
   Enabled: false
 Naming/AsciiIdentifiers:

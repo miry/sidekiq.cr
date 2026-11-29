@@ -12,15 +12,6 @@ dependencies:
   redis:
     github: stefanwille/crystal-redis
     version: ">= 2.6"
-  kemal:
-    github: kemalcr/kemal
-    version: ">= 1.3.0"
-  kemal-session:
-    github: kemalcr/kemal-session
-    version: ">= 1.0.0"
-  baked_file_system:
-    github: schovi/baked_file_system
-    version: ">= 0.10.0"
 
 development_dependencies:
   timecop:

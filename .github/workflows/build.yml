@@ -51,4 +51,3 @@ jobs:
       - name: Compile Examples
         run: |
           crystal build examples/sidekiq.cr
-          crystal build examples/web.cr
